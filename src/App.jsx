@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import axios from "axios"
 
 export default function App() {
@@ -10,14 +10,28 @@ export default function App() {
   function fetchActors() {
     axios
       .get(callAttori)
-      .then((resp) => setAttori(resp.data.name))
+      .then((resp) => {
+        setAttori(resp.data)
+        console.log(resp.data)
+
+      })
+
   }
+  useEffect(fetchActors, [])
+
 
   function fetchActress() {
     axios
       .get(callAttrici)
-      .then((resp) => setAttrici(resp.data.name))
+      .then((resp) => {
+        setAttrici(resp.data)
+        console.log(resp.data)
+
+      })
+
   }
+  useEffect(fetchActress, [])
+
 
   return (
     <>
