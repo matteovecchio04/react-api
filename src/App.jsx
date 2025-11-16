@@ -32,10 +32,27 @@ export default function App() {
   }
   useEffect(fetchActress, [])
 
+  const allActors = [...attori, ...attrici]
 
   return (
     <>
+      <h1 className='text-center'>Attori e Attrici</h1>
 
+      <div>
+        {allActors.map((person) => (
+          <div className="card" key={person.id}>
+            <img className="card-img-top" src={person.image} alt="..." />
+            <div className="card-body">
+              <h4 className="card-title">{person.name}</h4>
+              <p className="card-text"><strong>Birth year:</strong> {person.birth_year}</p>
+              <p className="card-text"><strong>Died in:</strong> {person.death_year}</p>
+              <p className="card-text"><strong>{person.nationality}</strong></p>
+              <p className="card-text"><strong>Biography:</strong> {person.biography}</p>
+              <p className="card-text"><strong>Most known for:</strong> {person.awards}</p>
+            </div>
+          </div>
+        ))}
+      </div>
     </>
   )
 }
