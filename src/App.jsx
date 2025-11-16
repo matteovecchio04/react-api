@@ -38,7 +38,7 @@ export default function App() {
     <>
       <h1 className='text-center'>Attori e Attrici</h1>
 
-      <div>
+      <div className='grid'>
         {allActors.map((person) => (
           <div className="card" key={person.id}>
             <img className="card-img-top" src={person.image} alt="..." />
