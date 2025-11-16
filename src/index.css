@@ -7,3 +7,14 @@
     gap: 2rem;
     padding: 1rem;
 }
+
+.card {
+    width: 250px;
+    background: white;
+    border-radius: 1rem;
+    padding: 1rem;
+
+    img {
+        height: 300px;
+    }
+}
